@@ -24,7 +24,7 @@ h1{font-size:17px;margin:2px 0 10px;color:var(--tx)}
 .btn.o{background:var(--lt);color:var(--cx)}
 .btn.r{background:var(--er);color:#fff}
 .btn.m{background:var(--mint);color:#0d3b30}
-.stage{background:#fff;padding:12px;display:flex;justify-content:center;touch-action:none;overflow:hidden}
+.stage{background:#fff;padding:18px 26px;display:flex;justify-content:center;touch-action:pan-y;overflow:hidden}
 #paper{position:relative;overflow:hidden;box-shadow:0 0 0 1px #c9d6dc,0 4px 18px rgba(0,0,0,.22);touch-action:none;background:#fff}
 .ly{position:absolute;transform-origin:center;user-select:none;-webkit-user-select:none;touch-action:none;cursor:move}
 .ly img{display:block;max-width:none;pointer-events:none}
@@ -45,11 +45,12 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--d3);border-radiu
 </head>
 <body>
 <div class="w">
-<h1>ادیتور عکس لابراتوار نوید</h1>
+<div class="row" style="justify-content:space-between;margin:2px 0 10px"><h1 style="margin:0">ادیتور عکس لابراتوار نوید</h1><button class="btn" id="newb" style="flex:none">+ جدید</button></div>
+<div class="card" id="nw" hidden><div class="bd"><div class="nt" style="margin:0 0 8px;font-size:13px;color:var(--tx)">کار فعلی پاک شود و یک فایل جدید باز شود؟</div>
+  <div class="row"><button class="btn r" id="nwy">بله، فایل جدید</button><button class="btn o" id="nwn">انصراف</button></div></div></div>
 
-<div class="card"><div class="hd">سایز کاغذ (سانتی‌متر)</div><div class="bd">
-  <div class="row" id="sizes"></div>
-  <div class="row" style="margin-top:8px"><button class="chip" id="rot">چرخش کاغذ (عمودی/افقی)</button></div>
+<div class="card"><div class="hd">سایز عکس</div><div class="bd">
+  <div class="row"><select id="sizes" style="flex:1"></select><button class="chip" id="rot">عمودی / افقی</button></div>
   <div class="lb">رنگ زمینه‌ی کاغذ</div>
   <div class="row" id="bgs"><input type="color" id="bgc" value="#ffffff"></div>
 </div></div>
@@ -128,8 +129,8 @@ function place(l){
   e.style.transform=`translate(-50%,-50%) rotate(${l.r}deg) scale(${l.s})`;
 }
 function layout(){
-  const[W,H]=dims(),st=$('stage'),aw=st.clientWidth-24,ah=Math.min(innerHeight*.62,560);
-  ppc=Math.min(aw/W,ah/H);
+  const[W,H]=dims(),st=$('stage'),aw=st.clientWidth-52,ah=Math.min(innerHeight*.62,560);
+  ppc=Math.min(aw/W,ah/H)*.9;
   paper.style.width=W*ppc+'px';paper.style.height=H*ppc+'px';paper.style.background=S.bg;
   S.L.forEach(applyEl);
 }
@@ -164,9 +165,13 @@ function dpiNote(l){
   else{q.className='q er';q.textContent='هشدار: رزولوشن پایین است — '+fa(d)+' dpi؛ چاپ ممکن است محو شود'}
 }
 // build UI
-SIZES.forEach((s,i)=>{const b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=fa(s[0])+'×'+fa(s[1]);
-  b.onclick=()=>{S.si=i;[...$('sizes').children].forEach((c,j)=>c.classList.toggle('on',j===i));layout()};$('sizes').appendChild(b)});
+SIZES.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=fa(s[0])+'×'+fa(s[1])+' سانتی‌متر';$('sizes').appendChild(o)});
+$('sizes').onchange=e=>{S.si=+e.target.value;layout()};
 $('rot').onclick=()=>{S.rot=!S.rot;layout()};
+function resetAll(){S.L=[];S.sel=null;S.rot=false;S.si=0;S.bg='#ffffff';$('sizes').value=0;$('bgc').value='#ffffff';build();say('فایل جدید باز شد.');window.scrollTo(0,0)}
+$('newb').onclick=()=>{if(!S.L.length)return resetAll();$('nw').hidden=false;window.scrollTo(0,0)};
+$('nwy').onclick=()=>{$('nw').hidden=true;resetAll()};
+$('nwn').onclick=()=>{$('nw').hidden=true};
 BGS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.onclick=()=>{S.bg=c;$('bgc').value=c;layout()};$('bgs').appendChild(b)});
 $('bgc').oninput=e=>{S.bg=e.target.value;layout()};
 FILT.forEach((f,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=f[0];b.onclick=()=>{const l=cur();l.f=i;applyEl(l);panel()};$('fl').appendChild(b)});
