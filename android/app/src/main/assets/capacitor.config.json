@@ -1,0 +1,8 @@
+{
+	"appId": "com.labnavid.editor",
+	"appName": "ادیتور نوید",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false
+	}
+}
