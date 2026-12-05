@@ -223,7 +223,7 @@ paper.addEventListener('wheel',e=>{
 addEventListener('resize',layout);
 // export
 async function exportBlob(){
-  const[W,H]=dims(),inW=W/2.54,inH=H/2.54,dpi=Math.min(300,Math.sqrt(4e7/(inW*inH))),k=dpi/2.54;
+  const[W,H]=dims(),inW=W/2.54,inH=H/2.54,dpi=Math.min(300,Math.sqrt(MAXPX/(inW*inH))),k=dpi/2.54;
   const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
   const x=c.getContext('2d');x.fillStyle=S.bg;x.fillRect(0,0,c.width,c.height);
   for(const l of S.L.filter(l=>l.type==='text'))try{await document.fonts.load(`40px "${l.font}"`,l.text)}catch(e){}
@@ -240,10 +240,16 @@ async function exportBlob(){
   }
   return new Promise(r=>c.toBlob(b=>r({b,dpi:Math.round(dpi)}),'image/jpeg',.95));
 }
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const MAXPX=IOS?16e6:/Android/.test(UA)?25e6:4e7;
 const fname=()=>{const[w,h]=dims();return 'print_'+w+'x'+h+'_'+Date.now()+'.jpg'};
 const say=t=>$('msg').textContent=t;
 const C=window.Capacitor,NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
-const PL=n=>C.registerPlugin(n);
+const PL=n=>{
+  if(C.registerPlugin)return C.registerPlugin(n);
+  if(C.Plugins&&C.Plugins[n])return C.Plugins[n];
+  return new Proxy({},{get:(_,m)=>o=>C.nativePromise(n,m,o||{})});
+};
 const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
 async function toCache(){
   const{b,dpi}=await exportBlob(),name=fname();
