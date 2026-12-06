@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "love",
+   "name": "عاشقانه",
+   "templates": [
+    {
+     "id": "love-hearts",
+     "name": "قلب‌ها",
+     "file": "love/hearts.png",
+     "thumb": "love/hearts_t.png",
+     "w": 1181,
+     "h": 1801
+    }
+   ]
+  },
+  {
+   "id": "multi",
+   "name": "قاب چندعکسه",
+   "templates": [
+    {
+     "id": "multi-two-photos",
+     "name": "دو عکس کنار هم",
+     "file": "multi/two-photos.png",
+     "thumb": "multi/two-photos_t.png",
+     "w": 1801,
+     "h": 1181
+    }
+   ]
+  },
+  {
+   "id": "simple",
+   "name": "قاب ساده",
+   "templates": [
+    {
+     "id": "simple-circle",
+     "name": "دایره",
+     "file": "simple/circle.png",
+     "thumb": "simple/circle_t.png",
+     "w": 1181,
+     "h": 1801
+    }
+   ]
+  }
+ ]
+}
