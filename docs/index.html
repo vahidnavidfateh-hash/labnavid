@@ -3,137 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>ادیتور عکس لابراتوار نوید</title>
+<title>lab-Editor</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2f5164">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ادیتور نوید">
+<meta name="apple-mobile-web-app-title" content="lab-Editor">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--bg:#f3f8fa;--card:#fff;--tx:#1d2f38;--mu:#5d7480;--d1:#2f5164;--d2:#3b6a80;--d3:#66a0b3;--lt:#bcd8e2;--mint:#6fdcc3;--bd:#1b2b33;--cx:#2f5164;--er:#d33a33;--ok:#1f7a55;--wn:#b36b00;
-box-sizing:border-box;padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181c;--card:#18242a;--tx:#e6f0f3;--mu:#97afba;--lt:#2b4552;--bd:#6aa0b3;--cx:#e6f0f3;--er:#ff8a80;--ok:#5fd0a0;--wn:#f0a93a}}
-:root[data-theme="dark"]{--bg:#10181c;--card:#18242a;--tx:#e6f0f3;--mu:#97afba;--lt:#2b4552;--bd:#6aa0b3;--cx:#e6f0f3;--er:#ff8a80;--ok:#5fd0a0;--wn:#f0a93a}
+:root{--bg:#f3f8fa;--card:#fff;--tx:#1d2f38;--mu:#506873;--d1:#2f5164;--d2:#3b6a80;--d3:#66a0b3;--lt:#bcd8e2;--mint:#6fdcc3;--er:#d33a33;--ok:#1f7a55;--wn:#b36b00}
 *{box-sizing:border-box}
-body{margin:0;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
-.w{max-width:620px;margin:0 auto;padding:12px}
-h1{font-size:17px;margin:0;color:var(--tx)}
-.card{background:var(--card);border:2px solid var(--bd);border-radius:12px;margin-bottom:12px;overflow:hidden}
-.hd{background:var(--d1);color:#fff;padding:5px 12px;font-size:14px;font-weight:700}
-.bd{padding:10px}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{border:1px solid var(--d2);background:var(--lt);color:var(--cx);border-radius:8px;padding:3px 11px;font:inherit;font-size:13px;cursor:pointer}
-.chip.on{background:linear-gradient(90deg,var(--d2),var(--d3));color:#fff;border-color:var(--d2)}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#e9eff2}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--tx);line-height:1.6}
+.app{height:100dvh;max-width:560px;margin:0 auto;background:var(--card);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 24px rgba(0,0,0,.15);padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));background:#2f5164}
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.top{height:52px;background:#2f5164;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;direction:ltr}
+.brand img{height:26px;width:auto}
+.acts{display:flex;gap:8px;align-items:center}
+.ib{width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font:700 22px Vazirmatn,sans-serif}
+.sv{border:0;background:#6fdcc3;color:#0d3b30;border-radius:10px;padding:8px 16px;font:700 14px Vazirmatn,sans-serif;cursor:pointer}
+.sz{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#f3f8fa;font-size:13px;flex:none}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--d3);background:#fff;color:#2f5164;font-weight:700;flex:1;min-width:0}
+.ck{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--d2)}
+.chip{border:1px solid var(--d2);background:var(--lt);color:#2f5164;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
 .chip:disabled{opacity:.4}
-.btn{border:0;background:linear-gradient(90deg,var(--d2),var(--d3));color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;flex:1;white-space:nowrap}
-.btn.o{background:var(--lt);color:var(--cx)}.btn.r{background:var(--er);color:#fff}.btn.m{background:var(--mint);color:#0d3b30}
-.stage{background:#fff;padding:18px 26px;display:flex;justify-content:center;touch-action:pan-y;overflow:hidden}
-#paper{position:relative;overflow:hidden;box-shadow:0 0 0 1px #c9d6dc,0 4px 18px rgba(0,0,0,.22);touch-action:none;background:#fff}
+.stage{flex:1;min-height:0;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#paper{position:relative;overflow:hidden;box-shadow:0 0 0 1px #c9d6dc,0 4px 16px rgba(0,0,0,.22);touch-action:none;background:#fff;flex:none}
 .ly{position:absolute;transform-origin:center;user-select:none;-webkit-user-select:none;touch-action:none;cursor:move}
 .ly img{display:block;max-width:none;pointer-events:none}
 .ly.sel{outline:2px dashed #3b6a80;outline-offset:2px}
 .ov{pointer-events:none}
-.slot{background:#e9f0f3;overflow:hidden}
-.slot img{position:absolute}
+.slot{background:#e9f0f3;overflow:hidden}.slot img{position:absolute}
 .slot.empty::after{content:'+ افزودن عکس';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#4d6772;font-size:13px;font-weight:700;border:2px dashed #8fb0bd;text-align:center}
 .tx{white-space:pre;text-align:center;line-height:1.3}
-.sl{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;font-size:13px;margin-top:4px}
+.actb{display:flex;gap:6px;padding:6px 12px;background:#fff;border-top:1px solid #e1ebef;flex:none;overflow-x:auto}
+.actb button{border:1px solid var(--d3);background:#fff;color:#2f5164;border-radius:8px;padding:3px 12px;font:inherit;font-size:12px;white-space:nowrap}
+.actb .r{color:#fff;background:var(--er);border-color:var(--er)}
+.panels{background:#f3f8fa;border-top:1px solid var(--lt);padding:10px 12px;max-height:38vh;min-height:118px;overflow-y:auto;flex:none;touch-action:pan-y}
+.pt{font-size:13px;color:var(--mu);margin:0 0 6px;display:flex;justify-content:space-between}.pt b{color:#2f5164}
+.row{display:flex;gap:8px;align-items:center}
+.sc{overflow-x:auto;padding-bottom:4px;touch-action:pan-x}
+.tt,.ft{flex:none;cursor:pointer;text-align:center}
+.tb{width:68px;height:100px;border:2px solid var(--lt);background:#e3ecf0;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mu)}
+.tb img{width:100%;height:100%;object-fit:contain}
+.tt.on .tb{border-color:var(--d2);box-shadow:0 0 0 2px var(--d3)}
+.lab{font-size:11px;margin-top:3px}.lab.on{color:#2f5164;font-weight:700}
+.ft{width:64px}.ft .im{width:64px;height:64px;border-radius:8px;border:2px solid transparent;background-size:cover;background-position:center}
+.ft.on .im{border-color:#6fdcc3}
+.tabs{display:flex;gap:18px;margin-bottom:8px}.tab{font-size:13px;color:var(--mu);padding:2px 0;cursor:pointer}.tab.on{color:#2f5164;font-weight:700;border-bottom:2px solid #3b6a80}
+.sl{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;font-size:13px;margin-top:6px}
 .sl input{width:100%;accent-color:var(--d2)}
-.lb{font-size:13px;color:var(--mu);margin:8px 0 4px}
-.nt{font-size:12px;color:var(--mu);margin-top:6px}
-.q{font-size:13px;padding:4px 10px;border-radius:8px;margin-top:8px;border:1px solid currentColor}
+.nt{font-size:12px;color:var(--mu)}
+.q{font-size:12px;padding:3px 10px;border-radius:8px;margin-top:8px;border:1px solid currentColor}
 .q.ok{color:var(--ok)}.q.wn{color:var(--wn)}.q.er{color:var(--er)}
-textarea,select{width:100%;font:inherit;padding:7px;border-radius:8px;border:1px solid var(--d3);background:var(--card);color:var(--tx)}
-input[type=color]{width:44px;height:34px;border:1px solid var(--d3);border-radius:8px;padding:2px;background:var(--card)}
-.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--d3);cursor:pointer;padding:0}
-.st{font-size:24px;background:transparent;border:0;cursor:pointer;padding:2px 4px}
-.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.tt{border:2px solid var(--lt);border-radius:8px;background:#e3ecf0;padding:4px;cursor:pointer;text-align:center;font-size:12px;color:#1d2f38}
-.tt.on{border-color:var(--d2);box-shadow:0 0 0 2px var(--d3)}
-.tt img{width:100%;height:96px;object-fit:contain;display:block}
-.ck{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;cursor:pointer}
-.ck input{width:20px;height:20px;accent-color:var(--d2)}
-.inf{font-size:13px;font-weight:700;margin-bottom:8px}
+textarea{width:100%;font:inherit;padding:7px;border-radius:8px;border:1px solid var(--d3);background:#fff;color:var(--tx);margin-bottom:8px}
+.ch{border:1px solid var(--d3);background:#fff;border-radius:8px;padding:3px 10px;font-size:15px;color:#2f5164;flex:none;cursor:pointer}.ch.on{background:#2f5164;color:#fff}
+.cl{width:28px;height:28px;border-radius:50%;border:2px solid var(--lt);flex:none;padding:0;cursor:pointer}
+input[type=color]{width:34px;height:30px;border:1px solid var(--d3);border-radius:8px;padding:2px;background:#fff;flex:none}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cell{aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid #d3e3ea;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer}
+.btn{border:0;background:linear-gradient(90deg,var(--d2),var(--d3));color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;flex:1;white-space:nowrap}
+.btn.o{background:var(--lt);color:#2f5164}.btn.r{background:var(--er)}
+.tools{height:68px;background:#2f5164;display:flex;justify-content:space-around;align-items:center;flex:none;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));height:calc(68px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+.tl{display:flex;flex-direction:column;align-items:center;gap:1px;color:#bcd8e2;font:400 11px Vazirmatn,sans-serif;border:0;background:none;width:54px;cursor:pointer}
+.tl.on{color:#6fdcc3;font-weight:700}
+.ov2{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.ov2.c{align-items:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ov2.c .sheet{border-radius:16px;margin:0 16px}
+.inf{font-size:14px;font-weight:700}
+.inst{background:#f3f8fa;padding:8px 12px;font-size:12px;display:flex;gap:8px;align-items:center;flex:none}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="w">
-<div class="row" style="justify-content:space-between;margin:2px 0 10px"><h1>ادیتور عکس لابراتوار نوید</h1><button class="btn" id="newb" style="flex:none">+ جدید</button></div>
-<div class="card" id="nw" hidden><div class="bd"><div class="nt" id="nwtx" style="margin:0 0 8px;font-size:13px;color:var(--tx)"></div>
-  <div class="row"><button class="btn r" id="nwy">بله، انجام شود</button><button class="btn o" id="nwn">انصراف</button></div></div></div>
-<div class="card" id="inst" hidden><div class="hd">نصب روی گوشی</div><div class="bd">
-  <div class="nt" id="insttx" style="margin:0 0 8px"></div>
-  <div class="row"><button class="btn" id="instbtn" hidden>نصب اپ</button><button class="btn o" id="instx">بستن</button></div>
-</div></div>
-
-<div class="card"><div class="hd">سایز عکس</div><div class="bd">
-  <div class="row"><select id="sizes" style="flex:1"></select><button class="chip" id="rot">عمودی / افقی</button></div>
-  <label class="ck"><input type="checkbox" id="shasi"> همراه با شاسی</label>
-  <div class="row" style="margin-top:8px"><span class="nt" style="margin:0">رنگ زمینه:</span><span class="row" id="bgs"><input type="color" id="bgc" value="#ffffff"></span></div>
-</div></div>
-
-<div class="card"><div class="hd">قالب آماده (اختیاری)</div><div class="bd">
-  <select id="tcat"><option value="all">همه‌ی دسته‌ها</option></select>
-  <div class="tg" id="tgrid"></div>
-  <div class="nt" id="tnone" hidden>برای این سایز در این دسته قالبی نیست.</div>
-  <div class="nt" id="tmsg"></div>
-  <div class="row" id="tact" hidden style="margin-top:8px"><span class="nt" id="tname" style="margin:0;flex:1"></span><button class="chip" id="trem">حذف قالب</button></div>
-</div></div>
-
-<div class="card">
-  <div class="stage" id="stage"><div id="paper"></div></div>
-  <div class="bd">
-    <div class="row">
-      <button class="btn" id="addimg">+ عکس</button>
-      <button class="btn" id="addtx">+ متن</button>
-      <button class="btn o" id="addst">+ استیکر</button>
-    </div>
-    <input type="file" id="file" accept="image/*" multiple hidden>
-    <input type="file" id="file1" accept="image/*" hidden>
-    <div class="row" id="stk" hidden style="margin-top:6px"></div>
-    <div class="nt">لایه را بکشید تا جابه‌جا شود؛ با دو انگشت بزرگ و کوچک و بچرخانید. در قالب‌ها روی قاب خالی بزنید تا عکس بگذارید، عکس را بکشید تا جابه‌جا شود و با دو انگشت زوم کنید. (رایانه: چرخ ماوس برای اندازه، Shift + چرخ ماوس برای چرخش)</div>
-  </div>
+<div class="app">
+<header class="top"><div class="brand"><img src="logo-white.png" alt=""><span>lab-Editor</span></div><div class="acts"><button class="ib" id="newb" aria-label="فایل جدید">+</button><button class="sv" id="saveb">ذخیره</button></div></header>
+<div class="mid">
+<div class="inst" id="inst" hidden><span id="insttx" style="flex:1"></span><button class="chip" id="instbtn" hidden>نصب</button><button class="chip" id="instx">بستن</button></div>
+<div class="sz"><select id="sizes" aria-label="سایز عکس"></select><label class="ck"><input type="checkbox" id="shasi">شاسی</label><button class="chip" id="rot" aria-label="چرخش کاغذ">عمودی/افقی</button></div>
+<div class="stage" id="stage"><div id="paper"></div></div>
+<div class="actb" id="pn" hidden><button id="chg" hidden>تغییر عکس</button><button id="dup">تکثیر</button><button id="up">بالاتر</button><button id="dn">پایین‌تر</button><button class="r" id="del">حذف</button></div>
+<div class="panels">
+ <div class="pp" id="p-tpl"><div class="pt"><b id="thead"></b></div><div class="row sc" id="tgrid"></div><div class="nt" id="tnone" hidden>برای این سایز هنوز قالبی ثبت نشده است.</div><div class="nt" id="tmsg"></div></div>
+ <div class="pp" id="p-photo" hidden><div class="row"><button class="btn" id="addimg">+ افزودن عکس</button></div><div class="pt" style="margin-top:10px"><b>لایه‌ها</b></div><div class="row sc" id="layers"></div><div class="nt" style="margin-top:6px">لایه را بکشید تا جابه‌جا شود؛ با دو انگشت بزرگ و کوچک و بچرخانید. در قالب‌ها روی قاب خالی بزنید.</div></div>
+ <div class="pp" id="p-filter" hidden><div class="nt" id="fmsg">برای فیلتر، ابتدا یک عکس را انتخاب کنید.</div>
+  <div id="pi" hidden><div class="tabs"><span class="tab on" id="tabf">فیلتر</span><span class="tab" id="tabs">تنظیمات</span></div>
+   <div class="row sc" id="fl"></div>
+   <div id="adj" hidden><div class="sl"><span>روشنایی</span><input type="range" id="b" min="-1" max="1" step="0.01"></div><div class="sl"><span>کنتراست</span><input type="range" id="c" min="-1" max="1" step="0.01"></div><div class="sl"><span>اشباع رنگ</span><input type="range" id="sa" min="-1" max="1" step="0.01"></div></div>
+   <div class="q ok" id="q"></div></div></div>
+ <div class="pp" id="p-text" hidden><div class="row"><button class="btn" id="addtx">+ متن جدید</button></div><div class="nt" id="tmsg2" style="margin-top:8px">یک متن را روی کاغذ انتخاب کنید.</div>
+  <div id="pt" hidden style="margin-top:10px"><textarea id="tt" rows="2"></textarea><div class="pt"><b>فونت</b></div><div class="row sc" id="tf"></div><div class="pt" style="margin-top:8px"><b>رنگ</b></div><div class="row sc" id="tcs"><input type="color" id="tc"></div><div class="sl"><span>اندازه</span><input type="range" id="ts" min="0.4" max="30" step="0.1"></div></div></div>
+ <div class="pp" id="p-sticker" hidden><div class="g" id="stk"></div></div>
+ <div class="pp" id="p-bg" hidden><div class="pt"><b>رنگ زمینه‌ی کاغذ</b></div><div class="row" id="bgs"><input type="color" id="bgc" value="#ffffff"></div></div>
 </div>
-
-<div class="card"><div class="hd">لایه‌ها</div><div class="bd">
-  <div class="row" id="layers"><span class="nt">هنوز لایه‌ای نیست؛ یک عکس یا متن اضافه کنید.</span></div>
-  <div id="pn" hidden>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" id="chg" hidden>انتخاب / تغییر عکس</button>
-      <button class="btn m" id="dup">تکثیر</button>
-      <button class="btn o" id="up">بالاتر</button>
-      <button class="btn o" id="dn">پایین‌تر</button>
-      <button class="btn r" id="del">حذف</button>
-    </div>
-    <div id="pi" hidden>
-      <div class="lb">فیلتر</div><div class="row" id="fl"></div>
-      <div class="sl"><span>روشنایی</span><input type="range" id="b" min="-1" max="1" step="0.01"></div>
-      <div class="sl"><span>کنتراست</span><input type="range" id="c" min="-1" max="1" step="0.01"></div>
-      <div class="sl"><span>اشباع رنگ</span><input type="range" id="sa" min="-1" max="1" step="0.01"></div>
-      <div class="q ok" id="q"></div>
-    </div>
-    <div id="pt" hidden>
-      <div class="lb">متن</div><textarea id="tt" rows="2"></textarea>
-      <div class="lb">فونت</div><select id="tf"></select>
-      <div class="row" style="margin-top:8px"><span class="nt">رنگ</span><input type="color" id="tc"></div>
-      <div class="sl"><span>اندازه</span><input type="range" id="ts" min="0.4" max="30" step="0.1"></div>
-    </div>
-  </div>
+<nav class="tools" id="tools"></nav>
 </div></div>
-
-<div class="card"><div class="hd">خروجی</div><div class="bd">
-  <div class="inf" id="inf"></div>
-  <div class="row">
-    <button class="btn" id="share">ارسال (تلگرام، بله، ایتا، ایمیل...)</button>
-    <button class="btn o" id="dl">ذخیره در گالری</button>
-  </div>
-  <div class="nt" id="msg">نام فایل شامل سایز (و در صورت انتخاب شاسی، کلمه‌ی shasi) است. عکس‌های تا عرض ۳۰ با ۳۰۰ dpi و سایزهای بزرگ با ۱۵۰ dpi ساخته می‌شوند.</div>
-</div></div>
-</div>
+<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="file1" accept="image/*" hidden>
+<div class="ov2 c" id="nw" hidden><div class="sheet"><div id="nwtx" style="font-size:14px"></div><div class="row"><button class="btn r" id="nwy">بله، انجام شود</button><button class="btn o" id="nwn">انصراف</button></div></div></div>
+<div class="ov2" id="out" hidden><div class="sheet"><div class="inf" id="inf"></div><div class="row"><button class="btn" id="share">ارسال (تلگرام، بله، ایتا، ایمیل...)</button><button class="btn o" id="dl">ذخیره در گالری</button></div><div class="nt" id="msg">نام فایل شامل سایز (و در صورت انتخاب شاسی، کلمه‌ی shasi) است. عکس‌های تا عرض ۳۰ با ۳۰۰ dpi و سایزهای بزرگ با ۱۵۰ dpi ساخته می‌شوند.</div><button class="chip" id="outx" style="align-self:flex-start">بستن</button></div></div>
 
 <script>
 const SMALL=[[10,15],[13,18],[16,21],[20,25],[20,30],[24,30],[30,40],[30,45],[30,50],[30,60],[30,90]];
@@ -141,7 +113,7 @@ const BIG=[[40,60],[50,70],[40,76],[60,90],[100,70],[120,75],[150,75]];
 const SIZES=[...SMALL,...BIG],isBig=i=>i>=SMALL.length;
 const FILT=[['اصلی',''],['سیاه‌وسفید','grayscale(1)'],['قدیمی','sepia(.8)'],['زنده','saturate(1.4) contrast(1.1)'],['گرم','sepia(.25) saturate(1.1)'],['سرد','hue-rotate(10deg) saturate(.9) brightness(1.03)'],['محو','contrast(.85) brightness(1.08) saturate(.85)']];
 const FONTS=[['وزیرمتن','Vazirmatn'],['لاله‌زار','Lalezar'],['کوفی','Reem Kufi'],['نسخ','Noto Naskh Arabic'],['رقعه','Aref Ruqaa'],['Playfair','Playfair Display'],['Pacifico','Pacifico'],['Oswald','Oswald']];
-const STK=['❤️','⭐','🌸','💍','🎀','✨','😊','🎉','👑','🌿','🦋','☀️','🕊️','💐','🥂','🎈'];
+const STK=['❤️','⭐','🌸','💍','🎀','✨','😊','🎉','👑','🌿','🦋','☀️','🕊️','💐','🥂','🎈','🎂','🎁','🌹','🕯️','🌙','⛄','🎄','🍉','🍂','🌺','💎','🧿'];
 const BGS=['#ffffff','#faf3e3','#f5d9e0','#cfe6ee','#1d2f38','#000000'];
 const S={si:0,rot:false,bg:'#ffffff',L:[],sel:null,nid:1,tpl:null,shasi:false};
 const $=id=>document.getElementById(id),fa=n=>Number(n).toLocaleString('fa-IR');
@@ -161,7 +133,7 @@ function upd(){$('inf').textContent=infoLine()}
 
 // ---------- confirm ----------
 let askYes=null,askNo=null;
-function ask(msg,yes,no){$('nwtx').textContent=msg;askYes=yes;askNo=no||null;$('nw').hidden=false;window.scrollTo(0,0)}
+function ask(msg,yes,no){$('nwtx').textContent=msg;askYes=yes;askNo=no||null;$('nw').hidden=false;}
 $('nwy').onclick=()=>{$('nw').hidden=true;const f=askYes;askYes=askNo=null;f&&f()};
 $('nwn').onclick=()=>{$('nw').hidden=true;const f=askNo;askYes=askNo=null;f&&f()};
 
@@ -194,8 +166,8 @@ function place(l){
   e.style.transform=`translate(-50%,-50%) rotate(${l.r}deg) scale(${l.s})`;
 }
 function layout(){
-  const[W,H]=dims(),st=$('stage'),aw=st.clientWidth-52,ah=Math.min(innerHeight*.62,560);
-  ppc=Math.min(aw/W,ah/H)*.9;
+  const[W,H]=dims(),st=$('stage'),aw=st.clientWidth-40,ah=st.clientHeight-40;
+  ppc=Math.max(1,Math.min(aw/W,ah/H))*.92;
   paper.style.width=W*ppc+'px';paper.style.height=H*ppc+'px';paper.style.background=S.bg;
   S.L.forEach(l=>{
     if(l.type==='slot'){l.sw=l.fw*W;l.sh=l.fh*H;l.x=(l.fx+l.fw/2)*W;l.y=(l.fy+l.fh/2)*H}
@@ -216,35 +188,81 @@ function build(){
 function mark(){S.L.forEach(l=>l.el&&l.el.classList.toggle('sel',l.id===S.sel));panel()}
 function select(id){S.sel=id;mark()}
 
-// ---------- panel ----------
+// ---------- tools & panels ----------
+let TOOL='tpl';
+const isImg=l=>!!l&&(l.type==='img'||(l.type==='slot'&&!!l.img));
+const COLS=['#ffffff','#1d2f38','#e8606a','#f5a623','#6fdcc3','#3b6a80','#9b6fdc','#f3c4d0'];
+const TOOLS=[['tpl','قالب','<rect x="3" y="3" width="8" height="18" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'],
+['photo','عکس','<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 7"/>'],
+['filter','فیلتر','<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>'],
+['text','متن','<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],
+['sticker','استیکر','<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 7 2 8 0M9 9.5h.01M15 9.5h.01"/>'],
+['bg','زمینه','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>']];
 function dpiNote(l){
   const w=l.type==='slot'?slotGeom(l).w:l.w*l.s,T=TARGET(),d=Math.round(l.img.naturalWidth/(w/2.54)),q=$('q');
   if(d>=T){q.className='q ok';q.textContent='کیفیت مناسب چاپ — '+fa(d)+' dpi (هدف '+fa(T)+')'}
   else if(d>=T/2){q.className='q wn';q.textContent='کیفیت قابل قبول — '+fa(d)+' dpi (هدف '+fa(T)+')'}
   else{q.className='q er';q.textContent='هشدار: رزولوشن پایین است — '+fa(d)+' dpi؛ چاپ ممکن است محو شود'}
 }
+function renderFilters(l){
+  const f=$('fl');f.replaceChildren();
+  FILT.forEach((x,i)=>{
+    const d=document.createElement('div');d.className='ft'+(l&&l.f===i?' on':'');
+    const im=document.createElement('div');im.className='im';im.style.filter=x[1]||'none';
+    im.style.backgroundImage=l&&l.src?`url("${l.src}")`:'linear-gradient(165deg,#f3c58b,#d9826b 45%,#5d7fa0)';
+    const t=document.createElement('div');t.className='lab'+(l&&l.f===i?' on':'');t.textContent=x[0];d.append(im,t);
+    d.onclick=()=>{const c=cur();if(!isImg(c))return;c.f=i;applyEl(c);renderFilters(c)};
+    f.appendChild(d);
+  });
+}
 function panel(){
   const l=cur(),ly=$('layers');ly.replaceChildren();
   const vis=S.L.filter(x=>x.type!=='overlay');
-  if(!vis.length)ly.innerHTML='<span class="nt">هنوز لایه‌ای نیست؛ یک عکس یا متن اضافه کنید.</span>';
-  let ns=0,ni=0,nt=0;
+  if(!vis.length)ly.innerHTML='<span class="nt">هنوز لایه‌ای نیست.</span>';
+  let ns=0,ni=0;
   vis.forEach(x=>{
     const b=document.createElement('button');b.className='chip'+(x.id===S.sel?' on':'');
+    b.style.flex='none';if(x.id===S.sel){b.style.background='#2f5164';b.style.color='#fff'}
     b.textContent=x.type==='slot'?'قاب '+fa(++ns)+(x.img?'':' (خالی)'):x.type==='img'?'عکس '+fa(++ni):(x.sticker?'استیکر '+x.text:'متن: '+x.text.slice(0,8));
     b.onclick=()=>select(x.id);ly.appendChild(b);
   });
-  $('pn').hidden=!l;if(!l)return;
-  const sl=l.type==='slot';
-  $('dup').hidden=$('up').hidden=$('dn').hidden=sl;$('chg').hidden=!sl;
-  $('del').textContent=sl?'حذف عکس':'حذف';$('del').hidden=sl&&!l.img;
-  $('pi').hidden=!(l.type==='img'||(sl&&l.img));$('pt').hidden=l.type!=='text'||!!l.sticker;
-  if(l.type==='img'||(sl&&l.img)){
-    [...$('fl').children].forEach((c,j)=>c.classList.toggle('on',j===l.f));
-    $('b').value=l.b;$('c').value=l.c;$('sa').value=l.sa;dpiNote(l);
-  }else if(l.type==='text'&&!l.sticker){$('tt').value=l.text;$('tf').value=l.font;$('tc').value=l.color;$('ts').value=l.size}
+  $('pn').hidden=!l;
+  if(l){
+    const sl=l.type==='slot';
+    $('dup').hidden=$('up').hidden=$('dn').hidden=sl;$('chg').hidden=!sl;
+    $('del').textContent=sl?'حذف عکس':'حذف';$('del').hidden=sl&&!l.img;
+  }
+  const im=isImg(l);
+  $('pi').hidden=!im;$('fmsg').hidden=im;
+  if(im){renderFilters(l);$('b').value=l.b;$('c').value=l.c;$('sa').value=l.sa;dpiNote(l)}
+  const tx=!!l&&l.type==='text'&&!l.sticker;
+  $('pt').hidden=!tx;$('tmsg2').hidden=tx;
+  if(tx){
+    $('tt').value=l.text;$('tc').value=l.color;$('ts').value=l.size;
+    [...$('tf').children].forEach(c=>c.classList.toggle('on',c.dataset.f===l.font));
+    [...$('tcs').querySelectorAll('.cl')].forEach(c=>c.style.boxShadow=c.dataset.c.toLowerCase()===l.color.toLowerCase()?'0 0 0 2px #fff,0 0 0 4px #3b6a80':'none');
+  }
 }
-
+function setTool(t){
+  TOOL=t;
+  document.querySelectorAll('.tl').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('.pp').forEach(p=>p.hidden=p.id!=='p-'+t);
+  if(t==='text'){
+    const l=cur();
+    if(!(l&&l.type==='text'&&!l.sticker)){
+      const ex=[...S.L].reverse().find(x=>x.type==='text'&&!x.sticker);
+      if(ex)select(ex.id);else{const[W]=dims();add({type:'text',text:'متن شما',font:'Vazirmatn',color:'#1d2f38',size:W*.1})}
+    }
+  }
+  if(t==='filter'&&!isImg(cur())){const ex=[...S.L].reverse().find(isImg);if(ex)select(ex.id)}
+  panel();layout();
+}
 // ---------- UI build ----------
+TOOLS.forEach(([k,n,p])=>{
+  const b=document.createElement('button');b.className='tl';b.dataset.t=k;
+  b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+p+'</svg><span>'+n+'</span>';
+  b.onclick=()=>{setTool(k);if(k==='photo'&&!S.L.some(x=>x.type!=='overlay'))$('addimg').click()};$('tools').appendChild(b);
+});
 const og=(t,arr,off)=>{const g=document.createElement('optgroup');g.label=t;arr.forEach((s,i)=>{const o=document.createElement('option');o.value=off+i;o.textContent=fa(s[0])+'×'+fa(s[1])+' سانتی‌متر';g.appendChild(o)});$('sizes').appendChild(g)};
 og('عکس تا عرض ۳۰ سانتی‌متر (۳۰۰ dpi)',SMALL,0);og('عکس سایز بزرگ (۱۵۰ dpi)',BIG,SMALL.length);
 function dropTpl(){S.L=S.L.filter(l=>l.type!=='slot'&&l.type!=='overlay');S.tpl=null;S.sel=null}
@@ -252,22 +270,24 @@ $('sizes').onchange=e=>{
   const v=+e.target.value,old=S.si;
   const go=()=>{S.si=v;build();renderTemplates();upd()};
   if(S.tpl){
-    S.si=v;const ok=compat(S.tpl,true);S.si=old;
-    if(!ok){ask('اندازه‌ی انتخابی با نسبت این قالب هم‌خوانی ندارد. قالب (و عکس‌های داخل آن) حذف شود؟',()=>{dropTpl();go()},()=>{e.target.value=old});return}
+    const nk=SIZES[v][0]+'x'+SIZES[v][1],ok=!!TIDX&&((TIDX.sizes||{})[nk]||[]).some(t=>t.id===S.tpl.id);
+    if(!ok){ask('قالب انتخاب‌شده برای این سایز ثبت نشده است. قالب (و عکس‌های داخل آن) حذف شود؟',()=>{dropTpl();go()},()=>{e.target.value=old});return}
   }
   go();
 };
 $('rot').onclick=()=>{S.rot=!S.rot;build();renderTemplates()};
 $('shasi').onchange=e=>{S.shasi=e.target.checked;upd()};
-BGS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.onclick=()=>{S.bg=c;$('bgc').value=c;layout()};$('bgs').appendChild(b)});
+BGS.forEach(c=>{const b=document.createElement('button');b.className='cl';b.style.background=c;b.onclick=()=>{S.bg=c;$('bgc').value=c;layout()};$('bgs').insertBefore(b,$('bgc'))});
 $('bgc').oninput=e=>{S.bg=e.target.value;layout()};
-FILT.forEach((f,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=f[0];b.onclick=()=>{const l=cur();l.f=i;applyEl(l);panel()};$('fl').appendChild(b)});
-FONTS.forEach(f=>{const o=document.createElement('option');o.value=f[1];o.textContent=f[0];$('tf').appendChild(o)});
-STK.forEach(s=>{const b=document.createElement('button');b.className='st';b.textContent=s;b.onclick=()=>{const[W]=dims();add({type:'text',sticker:1,text:s,font:'Vazirmatn',color:'#000',size:W*.18});$('stk').hidden=true};$('stk').appendChild(b)});
-$('addst').onclick=()=>{$('stk').hidden=!$('stk').hidden};
-['b','c','sa'].forEach(k=>$(k).oninput=e=>{const l=cur();l[k]=+e.target.value;applyEl(l)});
+$('tabf').onclick=()=>{$('tabf').classList.add('on');$('tabs').classList.remove('on');$('fl').hidden=false;$('adj').hidden=true};
+$('tabs').onclick=()=>{$('tabs').classList.add('on');$('tabf').classList.remove('on');$('fl').hidden=true;$('adj').hidden=false};
+FONTS.forEach(f=>{const c=document.createElement('span');c.className='ch';c.dataset.f=f[1];c.textContent=f[0];c.style.fontFamily=`"${f[1]}",Vazirmatn,sans-serif`;
+  c.onclick=()=>{const l=cur();if(l&&l.type==='text'){l.font=f[1];applyEl(l);panel()}};$('tf').appendChild(c)});
+COLS.forEach(c=>{const b=document.createElement('button');b.className='cl';b.dataset.c=c;b.style.background=c;
+  b.onclick=()=>{const l=cur();if(l&&l.type==='text'){l.color=c;applyEl(l);panel()}};$('tcs').insertBefore(b,$('tc'))});
+STK.forEach(s=>{const b=document.createElement('button');b.className='cell';b.textContent=s;b.onclick=()=>{const[W]=dims();add({type:'text',sticker:1,text:s,font:'Vazirmatn',color:'#000',size:W*.18})};$('stk').appendChild(b)});
+['b','c','sa'].forEach(k=>$(k).oninput=e=>{const l=cur();l[k]=+e.target.value;applyEl(l);if(isImg(l))dpiNote(l)});
 $('tt').oninput=e=>{const l=cur();l.text=e.target.value||' ';applyEl(l)};
-$('tf').onchange=e=>{const l=cur();l.font=e.target.value;applyEl(l)};
 $('tc').oninput=e=>{const l=cur();l.color=e.target.value;applyEl(l)};
 $('ts').oninput=e=>{const l=cur();l.size=+e.target.value;applyEl(l)};
 function add(o){const[W,H]=dims();const l={id:S.nid++,x:W/2,y:H/2,s:1,r:0,...o};S.L.push(l);S.sel=l.id;build()}
@@ -281,8 +301,10 @@ $('del').onclick=()=>{
 const movable=(i)=>S.L[i]&&S.L[i].type!=='overlay'&&S.L[i].type!=='slot';
 $('up').onclick=()=>{const i=S.L.findIndex(l=>l.id===S.sel);if(movable(i+1)){[S.L[i],S.L[i+1]]=[S.L[i+1],S.L[i]];build()}};
 $('dn').onclick=()=>{const i=S.L.findIndex(l=>l.id===S.sel);if(movable(i-1)){[S.L[i],S.L[i-1]]=[S.L[i-1],S.L[i]];build()}};
-function resetAll(){S.L=[];S.sel=null;S.rot=false;S.si=0;S.bg='#ffffff';S.tpl=null;S.shasi=false;$('sizes').value=0;$('bgc').value='#ffffff';$('shasi').checked=false;build();renderTemplates();upd();say('فایل جدید باز شد.');window.scrollTo(0,0)}
+function resetAll(){S.L=[];S.sel=null;S.rot=false;S.si=0;S.bg='#ffffff';S.tpl=null;S.shasi=false;$('sizes').value=0;$('bgc').value='#ffffff';$('shasi').checked=false;build();renderTemplates();upd();setTool('tpl')}
 $('newb').onclick=()=>{if(!S.L.length)return resetAll();ask('کار فعلی پاک شود و یک فایل جدید باز شود؟',resetAll)};
+$('saveb').onclick=()=>{upd();$('out').hidden=false};
+$('outx').onclick=()=>{$('out').hidden=true};
 
 // ---------- photos ----------
 function loadFile(f){return new Promise(res=>{const src=URL.createObjectURL(f),im=new Image();im.onload=()=>res({im,src});im.onerror=()=>res(null);im.src=src})}
@@ -305,7 +327,6 @@ $('file').onchange=async e=>{
 
 // ---------- templates ----------
 let TIDX=null;const TC={};
-const compat=(t,strict)=>{const[w,h]=dims(),p=w/h,r=t.w/t.h;return Math.abs(r-p)/p<.03||(!strict&&Math.abs(1/r-p)/p<.03)};
 function findHoles(d,w,h){
   const seen=new Uint8Array(w*h),out=[],pad=2;
   for(let i=0;i<w*h;i++){
@@ -358,29 +379,26 @@ function pickTemplate(t){
   if(S.tpl&&S.tpl.id===t.id)return;
   if(S.L.length)ask('کار فعلی با این قالب جایگزین شود؟',go);else go();
 }
+function tplList(){return TIDX&&TIDX.sizes?(TIDX.sizes[sizeTxt()]||[]):[]}
 function renderTemplates(){
   const g=$('tgrid');g.replaceChildren();
-  $('tact').hidden=!S.tpl;$('tname').textContent=S.tpl?'قالب فعلی: '+S.tpl.name:'';
+  $('thead').textContent='قالب‌های '+fa(SIZES[S.si][0])+'×'+fa(SIZES[S.si][1]);
   if(!TIDX)return;
-  const cid=$('tcat').value;let n=0;
-  TIDX.categories.forEach(c=>{
-    if(cid!=='all'&&c.id!==cid)return;
-    c.templates.forEach(t=>{
-      if(!compat(t))return;n++;
-      const d=document.createElement('div');d.className='tt'+(S.tpl&&S.tpl.id===t.id?' on':'');
-      d.innerHTML='<img loading="lazy" alt=""><div></div>';d.firstChild.src=TBASE+(t.thumb||t.file);d.lastChild.textContent=t.name;
-      d.onclick=()=>pickTemplate(t);g.appendChild(d);
-    });
-  });
-  $('tnone').hidden=n>0;
+  const list=tplList();$('tnone').hidden=list.length>0;
+  const mk=(name,src,on,fn)=>{
+    const d=document.createElement('div');d.className='tt'+(on?' on':'');
+    const b=document.createElement('div');b.className='tb';
+    if(src){const i=document.createElement('img');i.loading='lazy';i.alt='';i.src=src;b.appendChild(i)}else b.textContent='بدون قالب';
+    const l=document.createElement('div');l.className='lab'+(on?' on':'');l.textContent=name;
+    d.append(b,l);d.onclick=fn;g.appendChild(d);
+  };
+  if(list.length)mk('هیچ‌کدام',null,!S.tpl,()=>{if(S.tpl)ask('قالب و عکس‌های داخل آن حذف شود؟',()=>{dropTpl();build();renderTemplates()})});
+  list.forEach(t=>mk(t.name,TBASE+(t.thumb||t.file),!!S.tpl&&S.tpl.id===t.id,()=>pickTemplate(t)));
 }
-$('tcat').onchange=renderTemplates;
-$('trem').onclick=()=>ask('قالب و عکس‌های داخل آن حذف شود؟',()=>{dropTpl();build();renderTemplates()});
 async function loadTemplates(){
   try{
-    const r=await fetch(TBASE+'index.json',{cache:'no-cache'});if(!r.ok)throw 0;TIDX=await r.json();
-    TIDX.categories.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;$('tcat').appendChild(o)});
-    renderTemplates();
+    const r=await fetch(TBASE+'index.json',{cache:'no-cache'});if(!r.ok)throw 0;
+    TIDX=await r.json();$('tmsg').textContent='';renderTemplates();
   }catch(e){$('tmsg').textContent=NATIVE?'برای دیدن قالب‌ها به اینترنت وصل شوید.':'قالب‌ها در این نسخه در دسترس نیست.'}
 }
 
@@ -502,7 +520,8 @@ $('dl').onclick=()=>run(async()=>{
 });
 
 // ---------- start ----------
-upd();layout();loadTemplates();
+upd();layout();loadTemplates();setTool('tpl');
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>layout()).observe($('stage'));
 if('serviceWorker' in navigator&&!NATIVE&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (function(){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -510,7 +529,7 @@ if('serviceWorker' in navigator&&!NATIVE&&location.protocol==='https:'&&!/claude
   let dp=null;const show=()=>{$('inst').hidden=false};
   $('instx').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('instx','1')}catch(e){}};
   if(IOS){$('insttx').textContent='برای نصب: در Safari دکمه‌ی اشتراک‌گذاری (مربع با فلش رو به بالا) را بزنید و «Add to Home Screen» را انتخاب کنید.';show()}
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('insttx').textContent='این ادیتور را مثل یک اپ روی گوشی نصب کنید.';$('instbtn').hidden=false;show()});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('insttx').textContent='lab-Editor را مثل یک اپ روی گوشی نصب کنید.';$('instbtn').hidden=false;show()});
   $('instbtn').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true}};
 })();
 </script>
